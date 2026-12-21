@@ -24,7 +24,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Times New Roman", Times, serif;
       background-color: var(--bg);
       color: var(--text);
       display: flex;
@@ -34,9 +34,14 @@
       padding: 24px 16px;
     }
 
+    button,
+    input {
+      font-family: inherit;
+    }
+
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       background: var(--card);
       border-radius: 16px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
@@ -45,51 +50,30 @@
     }
 
     h1 {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
       font-weight: 700;
       margin-bottom: 4px;
       color: var(--text);
     }
 
     .subtitle {
-      font-size: 0.875rem;
+      font-size: 0.96rem;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .field {
-      margin-bottom: 16px;
-    }
-
-    label {
+    .switch-label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
       margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    input[type="number"] {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      color: var(--text);
-      background: #fff;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
     }
 
     .mode-switch {
       display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin-bottom: 18px;
       background: var(--bg);
       padding: 4px;
       border-radius: 10px;
@@ -99,10 +83,10 @@
       flex: 1;
       border: none;
       background: transparent;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border-radius: 7px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--muted);
       cursor: pointer;
       transition: all 0.15s;
@@ -112,6 +96,35 @@
       background: #fff;
       color: var(--primary);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
     }
 
     .results {
@@ -128,7 +141,7 @@
       align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid rgba(30, 64, 175, 0.1);
-      font-size: 0.92rem;
+      font-size: 1.03rem;
     }
 
     .row:last-child {
@@ -136,12 +149,16 @@
       padding-bottom: 0;
     }
 
+    .row.before-total {
+      border-bottom: none;
+    }
+
     .row.total {
       margin-top: 6px;
       padding-top: 12px;
       border-top: 1.5px solid rgba(30, 64, 175, 0.25);
       border-bottom: none;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--primary);
     }
@@ -152,7 +169,7 @@
 
     .row .value {
       font-variant-numeric: tabular-nums;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .btn-copy {
@@ -162,8 +179,8 @@
       border-radius: 10px;
       background: var(--primary);
       color: #fff;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 1.03rem;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.15s, transform 0.05s;
     }
@@ -180,127 +197,61 @@
       background: var(--success);
     }
 
-    .history-section {
-      margin-top: 24px;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .history-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .history-header span {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .btn-link {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .btn-link:hover {
-      text-decoration: underline;
-    }
-
-    .history-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      background: var(--bg);
-      padding: 8px 10px;
-      border-radius: 8px;
-      color: var(--text);
-    }
-
-    .history-item .meta {
-      color: var(--muted);
-    }
-
-    .actions-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
     .btn-secondary {
-      flex: 1;
-      padding: 10px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #fff;
       color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s;
     }
 
     .btn-secondary:hover {
       background: var(--bg);
-    }
-
-    .empty-msg {
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-align: center;
-      padding: 8px 0;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>Calculator dividente</h1>
-    <p class="subtitle">Introdu suma dorită pe card (MDL) pentru calcul rapid.</p>
+    <p class="subtitle">Alege tipul sumei și introdu valoarea (MDL).</p>
 
-    <div class="field">
-      <label for="netAmount">Suma dorită pe card (MDL)</label>
-      <input type="number" id="netAmount" min="0" step="0.01" value="10000" inputmode="decimal">
+    <span class="switch-label">Tipul sumei</span>
+    <div class="mode-switch" role="group" aria-label="Tipul sumei">
+      <button type="button" class="mode-btn active" id="inputModeNet">
+        Net pe card
+      </button>
+      <button type="button" class="mode-btn" id="inputModeGross">
+        Brut
+      </button>
     </div>
 
-    <div class="mode-switch" role="group" aria-label="Metoda calcul impozit 4%">
-      <button type="button" class="mode-btn active" id="modeDirect">
-        4% din brut
-      </button>
-      <button type="button" class="mode-btn" id="modeGrossUp">
-        4% inclus (÷ 0.96)
-      </button>
+    <div class="field">
+      <label for="amountInput" id="amountLabel">Suma dorită pe card (MDL)</label>
+      <input type="number" id="amountInput" min="0" step="0.01" value="10000" inputmode="decimal">
     </div>
 
     <div class="results">
       <div class="row">
-        <span class="label">Suma pe card</span>
-        <span class="value" id="outNet">10 000,00 MDL</span>
+        <span class="label" id="labelNet">Suma pe card</span>
+        <span class="value" id="outNet">10.000,00 MDL</span>
       </div>
       <div class="row">
+        <span class="label">Impozit pe venit (4%)</span>
+        <span class="value" id="outImp4">443,26 MDL</span>
+      </div>
+      <div class="row before-total">
         <span class="label">Impozit dividente (6%)</span>
         <span class="value" id="outImp6">638,30 MDL</span>
       </div>
-      <div class="row">
-        <span class="label" id="labelImp4">Impozit pe venit (4%)</span>
-        <span class="value" id="outImp4">425,53 MDL</span>
-      </div>
       <div class="row total">
-        <span class="label">Total necesar în cont</span>
-        <span class="value" id="outTotal">11 063,83 MDL</span>
+        <span class="label" id="labelTotal">Total necesar în cont</span>
+        <span class="value" id="outTotal">11.081,56 MDL</span>
       </div>
     </div>
 
@@ -308,43 +259,34 @@
       Copiază rezumatul pentru fondator
     </button>
 
-    <div class="actions-row">
-      <button type="button" class="btn-secondary" id="btnSave">+ Salvează în istoric</button>
-      <button type="button" class="btn-secondary" id="btnCsv">Export CSV</button>
-    </div>
-
-    <div class="history-section">
-      <div class="history-header">
-        <span>Istoric sesiune</span>
-        <button type="button" class="btn-link" id="btnClear">Șterge</button>
-      </div>
-      <ul class="history-list" id="historyList">
-        <li class="empty-msg">Nicio înregistrare salvată încă.</li>
-      </ul>
-    </div>
+    <button type="button" class="btn-secondary" id="btnExcel">
+      Export în Excel
+    </button>
   </div>
 
   <script>
     (function () {
       var NL = String.fromCharCode(10);
-      var netInput = document.getElementById("netAmount");
-      var modeDirectBtn = document.getElementById("modeDirect");
-      var modeGrossUpBtn = document.getElementById("modeGrossUp");
+      var amountInput = document.getElementById("amountInput");
+      var amountLabel = document.getElementById("amountLabel");
+      var inputModeNetBtn = document.getElementById("inputModeNet");
+      var inputModeGrossBtn = document.getElementById("inputModeGross");
 
+      var labelNet = document.getElementById("labelNet");
+      var labelTotal = document.getElementById("labelTotal");
       var outNet = document.getElementById("outNet");
-      var outImp6 = document.getElementById("outImp6");
       var outImp4 = document.getElementById("outImp4");
+      var outImp6 = document.getElementById("outImp6");
       var outTotal = document.getElementById("outTotal");
-      var labelImp4 = document.getElementById("labelImp4");
 
       var btnCopy = document.getElementById("btnCopy");
-      var btnSave = document.getElementById("btnSave");
-      var btnCsv = document.getElementById("btnCsv");
-      var btnClear = document.getElementById("btnClear");
-      var historyList = document.getElementById("historyList");
+      var btnExcel = document.getElementById("btnExcel");
 
-      var grossUp4 = false;
-      var history = [];
+      var isGrossInput = false;
+
+      function round2(val) {
+        return Math.round((val + Number.EPSILON) * 100) / 100;
+      }
 
       function fmt(val) {
         return val.toLocaleString("ro-MD", {
@@ -354,61 +296,79 @@
       }
 
       function calculate() {
-        var raw = parseFloat(netInput.value);
-        var net = isNaN(raw) || raw < 0 ? 0 : raw;
+        var raw = parseFloat(amountInput.value);
+        var val = isNaN(raw) || raw < 0 ? 0 : round2(raw);
 
-        var brut = net / 0.94;
-        var imp6 = brut - net;
-        var imp4, total;
-
-        if (grossUp4) {
-          total = brut / 0.96;
-          imp4 = total - brut;
-          labelImp4.textContent = "Impozit pe venit (4% inclus)";
+        var net, dupaImp4, imp4, imp6, total;
+        if (isGrossInput) {
+          total = val;
+          imp4 = round2(total * 0.04);
+          dupaImp4 = round2(total - imp4);
+          imp6 = round2(dupaImp4 * 0.06);
+          net = round2(dupaImp4 - imp6);
+          labelNet.textContent = "Ajunge pe card";
+          labelTotal.textContent = "Suma brută (total)";
         } else {
-          imp4 = brut * 0.04;
-          total = brut + imp4;
-          labelImp4.textContent = "Impozit pe venit (4%)";
+          net = val;
+          dupaImp4 = round2(net / 0.94);
+          imp6 = round2(dupaImp4 - net);
+          total = round2(dupaImp4 / 0.96);
+          imp4 = round2(total - dupaImp4);
+          labelNet.textContent = "Suma pe card";
+          labelTotal.textContent = "Total necesar în cont";
         }
 
         outNet.textContent = fmt(net);
-        outImp6.textContent = fmt(imp6);
         outImp4.textContent = fmt(imp4);
+        outImp6.textContent = fmt(imp6);
         outTotal.textContent = fmt(total);
 
         return {
+          tipSuma: isGrossInput ? "Brut" : "Net pe card",
+          isGross: isGrossInput,
           net: net,
-          imp6: imp6,
           imp4: imp4,
-          total: total,
-          metoda: grossUp4 ? "4% inclus" : "4% din brut"
+          imp6: imp6,
+          total: total
         };
       }
 
-      modeDirectBtn.addEventListener("click", function () {
-        grossUp4 = false;
-        modeDirectBtn.classList.add("active");
-        modeGrossUpBtn.classList.remove("active");
+      inputModeNetBtn.addEventListener("click", function () {
+        isGrossInput = false;
+        inputModeNetBtn.classList.add("active");
+        inputModeGrossBtn.classList.remove("active");
+        amountLabel.textContent = "Suma dorită pe card (MDL)";
         calculate();
       });
 
-      modeGrossUpBtn.addEventListener("click", function () {
-        grossUp4 = true;
-        modeGrossUpBtn.classList.add("active");
-        modeDirectBtn.classList.remove("active");
+      inputModeGrossBtn.addEventListener("click", function () {
+        isGrossInput = true;
+        inputModeGrossBtn.classList.add("active");
+        inputModeNetBtn.classList.remove("active");
+        amountLabel.textContent = "Suma brută (MDL)";
         calculate();
       });
 
-      netInput.addEventListener("input", calculate);
+      amountInput.addEventListener("input", calculate);
 
       btnCopy.addEventListener("click", function () {
         var r = calculate();
-        var lines = [
-          "Pentru " + fmt(r.net) + " pe card:",
-          "- Impozit dividente (6%): " + fmt(r.imp6),
-          "- Impozit pe venit (4%): " + fmt(r.imp4),
-          "Total necesar în cont: " + fmt(r.total)
-        ];
+        var lines;
+        if (r.isGross) {
+          lines = [
+            "Pentru suma brută de " + fmt(r.total) + ":",
+            "- Impozit pe venit (4%): " + fmt(r.imp4),
+            "- Impozit dividente (6%): " + fmt(r.imp6),
+            "Ajunge pe card: " + fmt(r.net)
+          ];
+        } else {
+          lines = [
+            "Pentru " + fmt(r.net) + " pe card:",
+            "- Impozit pe venit (4%): " + fmt(r.imp4),
+            "- Impozit dividente (6%): " + fmt(r.imp6),
+            "Total necesar în cont: " + fmt(r.total)
+          ];
+        }
         var text = lines.join(NL);
 
         function markCopied() {
@@ -442,43 +402,19 @@
         done();
       }
 
-      function renderHistory() {
-        if (history.length === 0) {
-          historyList.innerHTML = '<li class="empty-msg">Nicio înregistrare salvată încă.</li>';
-          return;
-        }
-        historyList.innerHTML = history.map(function (item) {
-          return '<li class="history-item"><span><strong>Pe card: ' + item.net.toFixed(2) + ' MDL</strong> <span class="meta">(' + item.metoda + ')</span></span><span><strong>Total: ' + item.total.toFixed(2) + ' MDL</strong></span></li>';
-        }).join("");
-      }
-
-      btnSave.addEventListener("click", function () {
+      btnExcel.addEventListener("click", function () {
         var r = calculate();
-        if (r.net <= 0) return;
-        history.unshift(r);
-        renderHistory();
-      });
-
-      btnClear.addEventListener("click", function () {
-        history = [];
-        renderHistory();
-      });
-
-      btnCsv.addEventListener("click", function () {
-        var rows = history.length > 0 ? history : [calculate()];
-        var header = "Metoda;Suma pe Card;Impozit 6%;Impozit 4%;Total Necesar" + NL;
-        var body = rows.map(function (r) {
-          return [
-            r.metoda,
-            r.net.toFixed(2),
-            r.imp6.toFixed(2),
-            r.imp4.toFixed(2),
-            r.total.toFixed(2)
-          ].join(";");
-        }).join(NL);
+        var header = "Tip suma;Suma pe card (MDL);Impozit pe venit 4% (MDL);Impozit dividente 6% (MDL);Total necesar / Brut (MDL)" + NL;
+        var row = [
+          r.tipSuma,
+          r.net.toFixed(2),
+          r.imp4.toFixed(2),
+          r.imp6.toFixed(2),
+          r.total.toFixed(2)
+        ].join(";");
 
         var bom = String.fromCharCode(0xFEFF);
-        var blob = new Blob([bom + header + body], { type: "text/csv;charset=utf-8;" });
+        var blob = new Blob([bom + header + row], { type: "text/csv;charset=utf-8;" });
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
